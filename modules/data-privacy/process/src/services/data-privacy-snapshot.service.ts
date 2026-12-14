@@ -20,6 +20,7 @@ import type { OrganizationApiKeys } from "../channels/data-privacy.channels.ts";
 import { offerableApiKeys } from "../rules/audience-api-keys.rules.ts";
 import type { DataPrivacyPermissionsService } from "./data-privacy-permissions.service.ts";
 import type { PiiRedactionModelAcceptanceService } from "./pii-redaction-model-acceptance.service.ts";
+import type { PiiStrictFreeAllowanceService } from "./pii-strict-free-allowance.service.ts";
 
 const logger = createLogger("langwatch:data-privacy:snapshot");
 
@@ -49,6 +50,8 @@ type DataPrivacySnapshotDependencies = {
   permissions: DataPrivacyPermissionsService;
   apiKeys: OrganizationApiKeys;
   acceptance: Pick<PiiRedactionModelAcceptanceService, "isAccepted">;
+  /** The Strict free allowance a free organization on Cloud is shown (ADR 002). */
+  allowance: Pick<PiiStrictFreeAllowanceService, "shownAllowanceOf">;
   clock?: () => Instant;
 };
 
@@ -62,6 +65,7 @@ export class DataPrivacySnapshotService {
   private readonly permissions: DataPrivacyPermissionsService;
   private readonly apiKeys: OrganizationApiKeys;
   private readonly acceptance: DataPrivacySnapshotDependencies["acceptance"];
+  private readonly allowance: DataPrivacySnapshotDependencies["allowance"];
   private readonly clock: () => Instant;
 
   private constructor(options: DataPrivacySnapshotDependencies & { clock: () => Instant }) {
@@ -70,6 +74,7 @@ export class DataPrivacySnapshotService {
     this.permissions = options.permissions;
     this.apiKeys = options.apiKeys;
     this.acceptance = options.acceptance;
+    this.allowance = options.allowance;
     this.clock = options.clock;
   }
 
@@ -105,11 +110,18 @@ export class DataPrivacySnapshotService {
     organizationName: string | null;
   }): Promise<DataPrivacySnapshot> {
     const { userId, projectId, organizationId, organizationName } = input;
-    const [directory, rows, canManageOrganization, piiRedactionModelAccepted] = await Promise.all([
+    const [
+      directory,
+      rows,
+      canManageOrganization,
+      piiRedactionModelAccepted,
+      piiStrictFreeAllowance,
+    ] = await Promise.all([
       this.directory.findOrganizationDirectory({ organizationId }),
       this.policies.listOrganizationRules({ organizationId }),
       this.permissions.canManageOrganization({ userId, organizationId }),
       this.acceptance.isAccepted({ organizationId }),
+      this.allowance.shownAllowanceOf({ organizationId }),
     ]);
 
     const [teamManage, projectManage] = await Promise.all([
@@ -166,6 +178,7 @@ export class DataPrivacySnapshotService {
         canAddApiKeys: canManageOrganization,
       },
       piiRedactionModelAccepted,
+      piiStrictFreeAllowance,
     };
   }
 
@@ -380,6 +393,7 @@ export class DataPrivacySnapshotService {
       audienceOptions: { groups: [], apiKeys: [], canAddApiKeys: false },
       // No organization, so nobody can accept the model's price for it.
       piiRedactionModelAccepted: false,
+      piiStrictFreeAllowance: { kind: "none" },
     };
   }
 }

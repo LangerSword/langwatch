@@ -12,6 +12,7 @@ import { createApiFixture } from "@langwatch/test-harness/api-fixture";
 import type { DataPrivacyChannels } from "../../channels/data-privacy.channels.ts";
 import { MemoryDataPrivacyChannels } from "../../channels/memory/memory.data-privacy.channels.ts";
 import type { DataPrivacyProjectScope } from "../../repositories/data-privacy-project-scope.repository.ts";
+import type { DataPrivacyRepositories } from "../../repositories/data-privacy.repositories.ts";
 import { MemoryDataPrivacyDirectoryRepository } from "../../repositories/memory/memory.data-privacy-directory.repository.ts";
 import { MemoryDataPrivacyProjectScopeRepository } from "../../repositories/memory/memory.data-privacy-project-scope.repository.ts";
 import { MemoryDataPrivacyRepositories } from "../../repositories/memory/memory.data-privacy.repositories.ts";
@@ -96,6 +97,7 @@ export async function createDataPrivacyTestApp({
   channels,
   keyPepper = "test-key-pepper",
   organizationKeys = [],
+  repositories = {},
 }: {
   directory?: MemoryDataPrivacyDirectoryRepository;
   /** `organizations` answers that no admin accepted the model's price when a case names none. */
@@ -110,6 +112,8 @@ export async function createDataPrivacyTestApp({
   keyPepper?: string | null;
   /** What api-key lists as the organization's keys (ADR-208). */
   organizationKeys?: ApiKey[];
+  /** Repositories a case holds itself, over the memory defaults. */
+  repositories?: Partial<DataPrivacyRepositories>;
 }): Promise<DataPrivacyModule> {
   const apiKeys = createApiFixture<ApiKeyApi>({ listAll: async () => organizationKeys });
   const config: DataPrivacyServerConfig = {
@@ -126,6 +130,7 @@ export async function createDataPrivacyTestApp({
       ...MemoryDataPrivacyRepositories.create(),
       directory,
       projectScopes: createDataPrivacyTestScopes(),
+      ...repositories,
     },
     channels: channels
       ? { ...(await channels(config)), apiKeys }
