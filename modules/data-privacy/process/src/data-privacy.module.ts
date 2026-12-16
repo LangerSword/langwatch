@@ -8,6 +8,7 @@ import { dataPrivacyFactsEventing } from "./eventing/data-privacy-facts.pipeline
 import { PII_REDACTION_SPEND_TOTAL_PROJECTION_NAME } from "./eventing/pii-redaction-spend-total.projection.ts";
 import { piiRedactionSpendEventing } from "./eventing/pii-redaction-spend.pipeline.ts";
 import { dataPrivacyRepositories } from "./repositories/data-privacy-repositories.registry.ts";
+import { dataPrivacyRest } from "./transport/data-privacy.rest.ts";
 import { dataPrivacyTrpcTransport } from "./transport/data-privacy.trpc.ts";
 
 export const dataPrivacyProcessModule: PublishedProcessModule<
@@ -18,7 +19,7 @@ export const dataPrivacyProcessModule: PublishedProcessModule<
   .withRepositories(dataPrivacyRepositories)
   .withChannels(dataPrivacyChannels)
   .withApi(DataPrivacyModule)
-  .withTransports(dataPrivacyTrpcTransport)
+  .withTransports(dataPrivacyTrpcTransport, dataPrivacyRest)
   .withEventing(piiRedactionSpendEventing)
   .withEventing(dataPrivacyFactsEventing)
   // Every priced call since the pipeline began is in the log (ADR 002), so the totals refold whole.
