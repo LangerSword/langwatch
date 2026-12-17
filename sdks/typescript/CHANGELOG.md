@@ -1,5 +1,31 @@
 # Changelog
 
+## [3.2.0](https://github.com/langwatch/langwatch/compare/typescript-sdk@v3.1.0...typescript-sdk@v3.2.0) (2026-12-17)
+
+
+### Features
+
+* **data-privacy:** reuse the PII model's answer for a piece it already checked ([#10437](https://github.com/langwatch/langwatch/issues/10437)) ([8b11bcf](https://github.com/langwatch/langwatch/commit/8b11bcf6335ead92713e3fc3aebbe4d58602be02))
+* **evaluation:** make gen_ai.evaluation.result the one evaluation shape ([#10496](https://github.com/langwatch/langwatch/issues/10496)) ([00c765a](https://github.com/langwatch/langwatch/commit/00c765ac30aba08643573d596578538855c6967c))
+* **evaluation:** test an unsaved online evaluation on matched traces ([#10560](https://github.com/langwatch/langwatch/issues/10560)) ([3c78711](https://github.com/langwatch/langwatch/commit/3c78711fe36065af37f1fa3b3270c7223c2004d1))
+* **instant-evals:** route Instant's yes/no calls through the judge routes behind a flag ([#10592](https://github.com/langwatch/langwatch/issues/10592)) ([381b8ca](https://github.com/langwatch/langwatch/commit/381b8ca50162e0871393815c72e6e9294157f856))
+* **scenario:** drop fixtures, parameters take plain or JSON values ([#10483](https://github.com/langwatch/langwatch/issues/10483)) ([d27ae3f](https://github.com/langwatch/langwatch/commit/d27ae3fb9e2de97c36fba56c131a47e480c9ee24))
+* **sdk-typescript:** capture span input and output automatically, and fix the TypeScript docs ([#10625](https://github.com/langwatch/langwatch/issues/10625)) ([df5961d](https://github.com/langwatch/langwatch/commit/df5961d281732d58569cd9ddb18538d899260157))
+* **suite:** run a suite's scenarios one at a time ([#10469](https://github.com/langwatch/langwatch/issues/10469)) ([d8b9ded](https://github.com/langwatch/langwatch/commit/d8b9dedfea7bb27054f900676452e2c36acfe86f))
+* walkthrough feedback for navigation, experiments, results, datasets, annotations and Langy entry points ([#10654](https://github.com/langwatch/langwatch/issues/10654)) ([12083da](https://github.com/langwatch/langwatch/commit/12083da2f82c066f92a66fb766a789253d34975e))
+
+
+### Bug Fixes
+
+* **lwql:** stop query_memory_exceeded at the source: floor the reads, say why, require a window ([#10525](https://github.com/langwatch/langwatch/issues/10525)) ([2c82d6d](https://github.com/langwatch/langwatch/commit/2c82d6d2764391e2a60bf0e01501ea7fa5351431))
+* **redaction:** redact a typed password that starts with $ or holds a lone &lt; or &gt; ([#10478](https://github.com/langwatch/langwatch/issues/10478)) ([5bddef5](https://github.com/langwatch/langwatch/commit/5bddef5521cc8518df0d7158d05fb3ecc9a441ef))
+* **tests:** move test models from retired gpt-5-mini/nano to gpt-6-luna ([#10527](https://github.com/langwatch/langwatch/issues/10527)) ([de81fdd](https://github.com/langwatch/langwatch/commit/de81fddc8bebc59af87e156036bad2924ecc9af9))
+
+
+### Documentation
+
+* **scenarios:** choose-your-path, parallel runs and privacy for the judge ([#10528](https://github.com/langwatch/langwatch/issues/10528)) ([9272409](https://github.com/langwatch/langwatch/commit/927240976d4cb8f654fde22587b0daced512522f))
+
 ## [3.1.0](https://github.com/langwatch/langwatch/compare/typescript-sdk@v3.0.0...typescript-sdk@v3.1.0) (2026-12-07)
 
 
